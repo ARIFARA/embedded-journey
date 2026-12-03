@@ -10,29 +10,31 @@
 uint32_t bit_set(uint32_t reg, unsigned n)
 {
     /* TODO : construire un masque avec le seul bit n à 1, puis le combiner. */
-    (void)n;
-    return reg;
+    uint32_t mask = 1U << n;   /* seul le bit n à 1           */
+    return reg | mask;         /* OU : force le bit n à 1,
+                                  les autres bits ne changent pas */
 }
 
 uint32_t bit_clear(uint32_t reg, unsigned n)
 {
     /* TODO */
-    (void)n;
-    return reg;
+    uint32_t mask = ~(1U << n); /* mettre un bit à 0 quand on lui applique un 1 : XOR   */
+    return reg & mask;		 /*  NOT (~) inverse tous les bits du masque,
+				 ET : force le bit n à 0, les autres bits ne changent pas */
 }
 
 uint32_t bit_toggle(uint32_t reg, unsigned n)
 {
     /* TODO */
-    (void)n;
-    return reg;
+    uint32_t mask = 1U << n; /* masque avec des 1 partout sauf au bit n  */
+    return reg ^ mask;
 }
 
 bool bit_test(uint32_t reg, unsigned n)
 {
     /* TODO */
-    (void)reg;
-    (void)n;
+    (void) reg;
+    (void) n;
     return false;
 }
 
