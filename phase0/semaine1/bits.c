@@ -33,9 +33,8 @@ uint32_t bit_toggle(uint32_t reg, unsigned n)
 bool bit_test(uint32_t reg, unsigned n)
 {
     /* TODO */
-    (void) reg;
-    (void) n;
-    return false;
+    uint32_t mask = 1U << n;
+    return reg & mask;
 }
 
 uint32_t field_read(uint32_t reg, unsigned pos, unsigned width)
